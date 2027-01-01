@@ -71,6 +71,7 @@ jobs:
             out/kernel/arch/arm64/boot/Image.gz
             out/kernel/arch/arm64/boot/dts/qcom/sm7150-xiaomi-sweet-android.dtb
             out/kernel/.config
+            out/kernel/**/*.ko
 
       - name: Upload Flashable ZIP
         if: inputs.mode == 'full'
