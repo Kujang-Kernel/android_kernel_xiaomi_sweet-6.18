@@ -1,3 +1,9 @@
+# ⚔ Kujang X 6.18 ⚔
+
+> Kujang X edition of the Linux 6.18 base for sweet (kernel identity, build user/host,
+> installer banner and ZIP naming rebranded to Kujang X by **@Kujang_Project**.
+> All VORTEX/ELEMENT-vortex driver credit below is preserved.
+
 # Linux 6.18 for the Redmi Note 10 Pro (sweet)
 
 Base source for running Android with Linux **6.18** on the Redmi Note 10 Pro (**sweet**, Snapdragon 732G / SM7150) instead of the usual 4.14.
