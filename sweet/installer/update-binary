@@ -22,6 +22,18 @@ abort() {
 
 ui_print " "
 ui_print "Linux 6.18 - Redmi Note 10 Pro (sweet)"
+ui_print " "
+ui_print "██╗  ██╗██╗   ██╗ █████╗ ███╗   ██╗ ██████╗ ██████╗ ██╗  ██╗"
+ui_print "██║ ██╔╝██║   ██║██╔══██╗████╗  ██║██╔════╝ ██╔══██╗╚██╗██╔╝"
+ui_print "█████╔╝ ██║   ██║███████║██╔██╗ ██║██║  ███╗██████╔╝ ╚███╔╝ "
+ui_print "██╔═██╗ ██║   ██║██╔══██║██║╚██╗██║██║   ██║██╔══██╗ ██╔██╗ "
+ui_print "██║  ██╗╚██████╔╝██║  ██║██║ ╚████║╚██████╔╝██║  ██║██╔╝ ██╗"
+ui_print "╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝"
+ui_print " "
+ui_print "           ⚔ KUJANG X 6.18 ⚔"
+ui_print "      Strix spirit • Smooth • Daily Safe"
+ui_print "         kernel by @Kujang_Project"
+
 di "Versión SWEET_VERSION, sin root" "Version SWEET_VERSION, no root"
 ROMZ=$(unzip -p "$ZIPFILE" carga/rom 2>/dev/null)
 case "$ROMZ" in
