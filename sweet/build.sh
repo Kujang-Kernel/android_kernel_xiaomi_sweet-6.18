@@ -23,8 +23,7 @@ TC=${TOOLCHAIN:-$HOME/.cache/sweet-toolchain}
 FW=${FIRMWARE:-$V/firmware}
 MODE=${1:-all}
 ROM=${ROM:-aosp}
-NAME=${NAME:-$(git -C "$SRC" describe --tags --exact-match 2>/dev/null ||
-	echo "dev-$(git -C "$SRC" rev-parse --short=8 HEAD)")}
+NAME=${NAME:-Kujang-X}
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 step() { echo; echo "==> $*"; }
@@ -39,8 +38,8 @@ for d in "$CLANG/bin" "$RUST/bin" "$TC/clang-tools/linux-x86/bin" "$BT"; do
 done
 export PATH=$CLANG/bin:$RUST/bin:$TC/clang-tools/linux-x86/bin:$BT:/usr/bin:/bin
 export LIBCLANG_PATH=$CLANG/lib
-export KBUILD_BUILD_USER=${KBUILD_BUILD_USER:-sweet}
-export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-linux}
+export KBUILD_BUILD_USER=${KBUILD_BUILD_USER:-Kujang}
+export KBUILD_BUILD_HOST=${KBUILD_BUILD_HOST:-Kujang-Project}
 CROSS=${CROSS_COMPILE_ARM64:-aarch64-linux-gnu-}
 for t in ${CROSS}gcc zip cpio bc bison flex python3; do
 	command -v "$t" >/dev/null || die "missing host tool $t (see README.md)"
@@ -53,7 +52,7 @@ step "kernel $NAME"
 mkdir -p "$K"
 "${KMAKE[@]}" sweet_defconfig
 "$SRC/scripts/config" --file "$K/.config" \
-	--set-str LOCALVERSION "-android17-6-sweet-$NAME"
+	--set-str LOCALVERSION "-Kujang-X-$NAME"
 "${KMAKE[@]}" olddefconfig
 "${KMAKE[@]}" Image.gz modules qcom/sm7150-xiaomi-sweet-android.dtb
 
@@ -240,8 +239,8 @@ sed "s/SWEET_VERSION/$NAME/g" "$V/installer/update-binary" > "$Z/META-INF/com/go
 echo "#MAGISK" > "$Z/META-INF/com/google/android/updater-script"
 (cd "$Z" && find carga tools -type f | LC_ALL=C sort | xargs sha256sum > SHA256SUMS)
 
-ZIP=linux-6.18-sweet-$NAME.zip
-[ "$ROM" = aosp ] || ZIP=linux-6.18-sweet-$NAME-$ROM.zip
+ZIP=Kujang-X-6.18-$NAME.zip
+[ "$ROM" = aosp ] || ZIP=Kujang-X-6.18-$NAME-$ROM.zip
 rm -f "$OUT/$ZIP"
 (cd "$Z" && zip -qr9X "$OUT/$ZIP" META-INF SHA256SUMS tools carga)
 
