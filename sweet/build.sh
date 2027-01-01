@@ -45,7 +45,10 @@ for t in ${CROSS}gcc zip cpio bc bison flex python3; do
 	command -v "$t" >/dev/null || die "missing host tool $t (see README.md)"
 done
 
-KMAKE=(make -C "$SRC" O="$K" ARCH=arm64 LLVM=1 LOCALVERSION= -j"$JOBS")
+KMAKE=(make -C "$SRC" O="$K" ARCH=arm64 LLVM=1 LOCALVERSION= \
+	KSU_EXPECTED_SIZE=0x2cc \
+	KSU_EXPECTED_HASH=2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458 \
+	-j"$JOBS")
 
 # --- Kernel, in-tree modules and DTB ----------------------------------------
 step "kernel $NAME"
