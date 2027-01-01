@@ -59,7 +59,7 @@ jobs:
 
       - name: Build Kujang X 6.18
         run: |
-          NAME=Kujang-X ROM=${{ inputs.rom }} KBUILD_BUILD_USER=Kujang KBUILD_BUILD_HOST=Kujang-Project \
+          NAME= ROM=${{ inputs.rom }} KBUILD_BUILD_USER=Kujang KBUILD_BUILD_HOST=Kujang-Project \
             ./sweet/build.sh ${{ inputs.mode }}
 
       - name: Upload Kernel Artifacts
