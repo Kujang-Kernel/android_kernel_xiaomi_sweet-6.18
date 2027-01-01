@@ -1,0 +1,80 @@
+name: Kujang X 6.18 Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "kernel = Image/modules/DTB (no firmware) | full = flashable ZIP"
+        type: choice
+        options: [kernel, full]
+        default: kernel
+      rom:
+        description: "Vendor target for full ZIP"
+        type: choice
+        options: [aosp, miui]
+        default: aosp
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Free Disk Space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift /usr/local/.ghcup
+          sudo apt-get clean
+          df -h /
+
+      - name: Dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bc bison flex cpio zip unzip curl python3 libssl-dev libelf-dev libdw-dev gcc-aarch64-linux-gnu
+          echo "BUILD_TIME=$(TZ=Asia/Jakarta date '+%d%m%Y-%H%M')" >> "$GITHUB_ENV"
+
+      - name: Cache Toolchain
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/sweet-toolchain
+          key: sweet-toolchain-r596125-rust1911
+
+      - name: Toolchain
+        run: ./sweet/toolchain.sh
+
+      - name: Firmware (full mode)
+        if: inputs.mode == 'full'
+        env:
+          FIRMWARE_TARB64: ${{ secrets.FIRMWARE_TARB64 }}
+        run: |
+          if [ -z "$FIRMWARE_TARB64" ]; then
+            echo "::error::Set repository secret FIRMWARE_TARB64 (base64 tar.gz of a615_zap.b00..b02/.elf/.mdt, a618_gmu.bin, a630_sqe.fw)"
+            exit 1
+          fi
+          mkdir -p sweet/firmware
+          echo "$FIRMWARE_TARB64" | base64 -d > /tmp/fw.tar.gz
+          tar -xzf /tmp/fw.tar.gz -C sweet/firmware
+          ls -l sweet/firmware
+
+      - name: Build Kujang X 6.18
+        run: |
+          NAME=Kujang-X ROM=${{ inputs.rom }} KBUILD_BUILD_USER=Kujang KBUILD_BUILD_HOST=Kujang-Project \
+            ./sweet/build.sh ${{ inputs.mode }}
+
+      - name: Upload Kernel Artifacts
+        if: inputs.mode == 'kernel'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kujang-X-6.18-kernel-${{ env.BUILD_TIME }}
+          path: |
+            out/kernel/arch/arm64/boot/Image.gz
+            out/kernel/arch/arm64/boot/dts/qcom/sm7150-xiaomi-sweet-android.dtb
+            out/kernel/.config
+
+      - name: Upload Flashable ZIP
+        if: inputs.mode == 'full'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kujang-X-6.18-${{ inputs.rom }}-${{ env.BUILD_TIME }}
+          path: out/*.zip
