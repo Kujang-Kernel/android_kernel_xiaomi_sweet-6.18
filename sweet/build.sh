@@ -23,7 +23,7 @@ TC=${TOOLCHAIN:-$HOME/.cache/sweet-toolchain}
 FW=${FIRMWARE:-$V/firmware}
 MODE=${1:-all}
 ROM=${ROM:-aosp}
-NAME=${NAME:-Kujang-X}
+NAME=${NAME:-}
 
 die() { echo "ERROR: $*" >&2; exit 1; }
 step() { echo; echo "==> $*"; }
@@ -52,7 +52,7 @@ step "kernel $NAME"
 mkdir -p "$K"
 "${KMAKE[@]}" sweet_defconfig
 "$SRC/scripts/config" --file "$K/.config" \
-	--set-str LOCALVERSION "-Kujang-X-$NAME"
+	--set-str LOCALVERSION "-Kujang-X${NAME:+.$NAME}"
 "${KMAKE[@]}" olddefconfig
 "${KMAKE[@]}" Image.gz modules qcom/sm7150-xiaomi-sweet-android.dtb
 
@@ -239,8 +239,8 @@ sed "s/SWEET_VERSION/$NAME/g" "$V/installer/update-binary" > "$Z/META-INF/com/go
 echo "#MAGISK" > "$Z/META-INF/com/google/android/updater-script"
 (cd "$Z" && find carga tools -type f | LC_ALL=C sort | xargs sha256sum > SHA256SUMS)
 
-ZIP=Kujang-X-6.18-$NAME.zip
-[ "$ROM" = aosp ] || ZIP=Kujang-X-6.18-$NAME-$ROM.zip
+ZIP=Kujang-X-6.18${NAME:+.$NAME}.zip
+[ "$ROM" = aosp ] || ZIP=Kujang-X-6.18${NAME:+.$NAME}-$ROM.zip
 rm -f "$OUT/$ZIP"
 (cd "$Z" && zip -qr9X "$OUT/$ZIP" META-INF SHA256SUMS tools carga)
 
