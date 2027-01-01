@@ -295,4 +295,6 @@ config VORTEX_AW8624
 
 endmenu
 
+source "drivers/kernelsu/Kconfig"
+
 endmenu
